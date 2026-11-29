@@ -9,8 +9,8 @@ const cam = new THREE.PerspectiveCamera(30, 1, 50, 200000);
 const W = NX * DX, H = NY * DY; // metres
 cam.position.set(-W * 0.62, H * 0.95, H * 1.12);
 const ctl = new OrbitControls(cam, ren.domElement); ctl.target.set(0, 0, 0); ctl.enableDamping = true; ctl.maxPolarAngle = 1.45;
-scene.add(new THREE.HemisphereLight("#ffffff", "#c9bfae", 1.6)); const sun = new THREE.DirectionalLight("#fff4e0", 2.2); sun.position.set(-1, 1.4, 0.6); scene.add(sun);
-const S = { ve: 3, w: 0, op: 0.55, land: true, sea: true, water: true, cont: true };
+scene.add(new THREE.HemisphereLight("#ffffff", "#b9b0a0", 1.25)); const sun = new THREE.DirectionalLight("#fff4e0", 2.2); sun.position.set(-1, 0.9, 0.5); scene.add(sun);
+const S = { ve: 3, w: 0, op: 0.35, land: true, sea: true, water: false, cont: true };
 const ramp = (stops, t) => { for (let k = 0; k < stops.length - 1; k++) { const [a, ca] = stops[k], [b, cb] = stops[k + 1]; if (t <= b) return new THREE.Color(ca).lerp(new THREE.Color(cb), (t - a) / (b - a)); } return new THREE.Color(stops[stops.length - 1][1]); };
 const col = z => z < 0 ? ramp([[0, "#a9d0e2"], [15, "#6ea7cb"], [45, "#2e6f9e"], [100, "#12355a"]], Math.min(100, -z)) : ramp([[0, "#efe6cf"], [60, "#ddcca7"], [150, "#c2aa80"], [330, "#8a6d43"]], Math.min(330, z));
 const g = new THREE.PlaneGeometry(W, H, NX - 1, NY - 1); g.rotateX(-Math.PI / 2);
@@ -25,7 +25,7 @@ g.setAttribute("zr", new THREE.BufferAttribute(Z, 1));
 const mesh = new THREE.Mesh(g, mat); scene.add(mesh);
 // base block walls
 const wallM = new THREE.MeshLambertMaterial({ color: "#d9d1c2" }); let walls;
-const water = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.999, H * 0.999), new THREE.MeshPhongMaterial({ color: "#5a9cc7", transparent: true, opacity: 0.55, shininess: 60, depthWrite: false }));
+const water = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.999, H * 0.999), new THREE.MeshPhongMaterial({ color: "#5a9cc7", transparent: true, opacity: 0.35, shininess: 60, depthWrite: false }));
 water.rotation.x = -Math.PI / 2; scene.add(water);
 const contG = new THREE.Group(); scene.add(contG);
 const toX = px => (px / NX - .5) * W, toZ = py => (py / NY - .5) * H;
@@ -42,7 +42,7 @@ function build() {
   const sides = [edge(NX, k => [toX(k + .5), Z[k], -H / 2]), edge(NX, k => [toX(k + .5), Z[(NY - 1) * NX + k], H / 2]), edge(NY, k => [-W / 2, Z[k * NX], toZ(k + .5)]), edge(NY, k => [W / 2, Z[k * NX + NX - 1], toZ(k + .5)])];
   sides.forEach(s => { const p = [], ix = []; s.forEach(([x, z, y], k) => { p.push(x, z * S.ve, y, x, base, y); if (k) { const a = (k - 1) * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
     const bg = new THREE.BufferGeometry(); bg.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); bg.setIndex(ix); bg.computeVertexNormals(); walls.add(new THREE.Mesh(bg, new THREE.MeshLambertMaterial({ color: "#d6cdbd", side: THREE.DoubleSide }))); });
-  scene.add(walls); setW(S.w); }
+  setW(S.w); }
 function setW(v) { S.w = v; water.position.y = v * S.ve + 1; water.visible = S.water && v > -99.5;
   document.getElementById("wlv").textContent = `${v} m`; document.getElementById("wl").textContent = v === 0 ? "Water at today's sea level" : `Water lowered by ${-v} m`; }
 const fmt = n => Math.round(n).toLocaleString("en-US");
