@@ -20,7 +20,7 @@ g.setAttribute("color", new THREE.BufferAttribute(cols, 3));
 const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 mat.onBeforeCompile = sh => { sh.uniforms.uLand = { value: 1 }; sh.uniforms.uSea = { value: 1 }; mat.userData.sh = sh;
   sh.vertexShader = "attribute float zr; varying float vZr;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vZr = zr;");
-  sh.fragmentShader = "uniform float uLand; uniform float uSea; varying float vZr;\n" + sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n if ((vZr >= 0.0 && uLand < 0.5) || (vZr < 0.0 && uSea < 0.5)) gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.93,0.92,0.89), 0.85);"); };
+  sh.fragmentShader = "uniform float uLand; uniform float uSea; varying float vZr;\nvec3 seaC(float d){ d = clamp(-d, 0.0, 100.0); vec3 a = vec3(0.663,0.816,0.886), b = vec3(0.431,0.655,0.796), c = vec3(0.180,0.435,0.620), e = vec3(0.071,0.208,0.353); return d < 15.0 ? mix(a,b,d/15.0) : d < 45.0 ? mix(b,c,(d-15.0)/30.0) : mix(c,e,(d-45.0)/55.0); }\n" + sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n if (vZr < 0.0) diffuseColor.rgb = seaC(vZr); else if (vZr < 1.2) diffuseColor.rgb = mix(vec3(0.663,0.816,0.886), diffuseColor.rgb, clamp((vZr-0.5)/0.7,0.0,1.0));").replace("#include <dithering_fragment>", "#include <dithering_fragment>\n if ((vZr >= 0.0 && uLand < 0.5) || (vZr < 0.0 && uSea < 0.5)) gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.93,0.92,0.89), 0.85);"); };
 g.setAttribute("zr", new THREE.BufferAttribute(Z, 1));
 const mesh = new THREE.Mesh(g, mat); scene.add(mesh);
 // base block walls
