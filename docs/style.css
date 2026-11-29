@@ -1,0 +1,27 @@
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 400; src: url(fonts/manrope-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 500; src: url(fonts/manrope-latin-500-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 600; src: url(fonts/manrope-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 700; src: url(fonts/manrope-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); font-display: swap; }
+:root { --bg: #f4f1ea; --ink: #23262b; --mut: #737a83; --line: #dcd6cb; --sea: #2e6f9e; --deep: #173f63; --land: #b9a27e; }
+* { box-sizing: border-box; } html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; }
+#v { position: fixed; inset: 0 0 0 400px; } #v canvas { display: block; }
+#p { position: fixed; left: 0; top: 0; bottom: 0; width: 400px; overflow: auto; padding: 28px 28px 22px; background: #faf8f3; border-right: 1px solid var(--line); }
+.eb { font: 500 11.5px "JetBrains Mono", monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--mut); }
+h1 { font: 400 46px/1 "Instrument Serif", serif; margin: 12px 0 4px; } h1 em { color: var(--sea); }
+.sub { font: italic 400 19px "Instrument Serif", serif; color: var(--mut); }
+.lead { font-size: 14.5px; line-height: 1.55; color: #464b52; margin: 14px 0 16px; }
+.kp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .kp div { border-top: 2px solid var(--line); padding: 8px 2px 4px; }
+.kp b { display: block; font: 400 30px "Instrument Serif", serif; } .kp span { font-size: 12px; color: var(--mut); line-height: 1.35; }
+.kp .s b { color: var(--deep); } .kp .l b { color: #8a6d43; }
+.ctl { margin: 18px 0 8px; } .ctl label { display: flex; justify-content: space-between; font: 600 13px Manrope; margin: 12px 0 6px; } .ctl label span { font: 500 12px "JetBrains Mono", monospace; color: var(--sea); }
+input[type=range] { width: 100%; accent-color: var(--sea); }
+.tg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } .tg button { font: 600 12.5px Manrope; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.tg button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lg { margin: 16px 0 6px; } .lg .bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #12355a, #2e6f9e 35%, #8fc2dd 49.5%, #e8dcc0 50.5%, #c9b48d 70%, #8a6d43); } .lg .t { display: flex; justify-content: space-between; font: 500 11px "JetBrains Mono", monospace; color: var(--mut); margin-top: 4px; }
+.src { font-size: 11.5px; line-height: 1.5; color: var(--mut); margin-top: 16px; } .src b { color: var(--ink); font-weight: 600; }
+#wl { position: fixed; right: 18px; top: 16px; font: 500 13px "JetBrains Mono", monospace; background: rgba(255,255,255,.85); border: 1px solid var(--line); padding: 6px 10px; border-radius: 8px; }
+@media (max-width: 760px) { #v { inset: 0 0 48% 0; } #p { top: 52%; width: auto; right: 0; border-right: 0; border-top: 1px solid var(--line); padding: 18px 16px; } h1 { font-size: 36px; } }
